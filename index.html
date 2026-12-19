@@ -160,7 +160,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);f
 .modal-close{position:absolute;top:14px;inset-inline-end:14px;z-index:2}
 .toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--dark);color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:120;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .contact-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px}
 .contact-card h3{font-family:Georgia,"Songti SC","STSong","SimSun",serif;font-size:28px;margin:0 0 10px;font-weight:600}
 .contact-card p{color:var(--muted);line-height:1.7;margin:0 0 18px}
@@ -169,11 +169,17 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);f
 .btn.wa-btn:hover{background:#178a44}
 .btn.wx-btn{background:#07c160;color:#fff;min-height:52px;padding:0 26px;border:0}
 .btn.wx-btn:hover{background:#06a854}
+.mail-address{display:block;font-size:clamp(20px,2.6vw,27px);font-weight:800;letter-spacing:.01em;text-decoration:none;margin:0 0 20px;direction:ltr;text-align:start;word-break:break-all}
+.mail-address:hover{color:var(--accent);text-decoration:underline}
+.mail-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn.mail-btn{background:var(--accent);color:#fff;min-height:52px;padding:0 26px}
+.btn.mail-btn:hover{background:var(--accent2)}
+.mail-actions .btn.light{min-height:52px;padding:0 26px}
 .wx-id-label{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
 .wx-qr{margin:0 0 20px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center}
 .wx-qr img{display:block;width:min(100%,240px);height:auto;margin:0 auto;border-radius:8px}
 .wx-qr figcaption{color:#555;font-size:13px;font-weight:700;margin-top:10px;line-height:1.5}
-@media(prefers-color-scheme:dark){.btn.wa-btn{background:#25d366;color:#07331a}.btn.wa-btn:hover{background:#1faa55;color:#fff}.btn.wx-btn{background:#07c160;color:#fff}.btn.wx-btn:hover{background:#06a854}}
+@media(prefers-color-scheme:dark){.btn.mail-btn{color:#1c120a}.btn.wa-btn{background:#25d366;color:#07331a}.btn.wa-btn:hover{background:#1faa55;color:#fff}.btn.wx-btn{background:#07c160;color:#fff}.btn.wx-btn:hover{background:#06a854}}
 .pay-steps{margin:0 0 18px;padding:0;list-style:none;counter-reset:pay}
 .pay-steps li{counter-increment:pay;position:relative;padding:12px 0 12px 46px;border-bottom:1px solid var(--line);line-height:1.65}
 .pay-steps li:last-child{border-bottom:0}
@@ -183,7 +189,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);f
 .wa-float:hover{background:#1faa55;color:#fff}
 .wa-float svg{width:23px;height:23px;flex:none}
 footer{padding-bottom:110px}
-@media(max-width:1020px){.contact-grid{grid-template-columns:1fr 1fr}.contact-card.pay{grid-column:1/-1}}
+@media(max-width:1020px){.contact-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){
   .contact-grid{grid-template-columns:1fr}.contact-card.pay{grid-column:auto}
   nav.main{display:none}
@@ -226,6 +232,8 @@ footer{padding-bottom:110px}
   .quiz-result{text-align:start}
   .contact-card{text-align:center;padding:26px 22px}
   .wa-number{text-align:center}
+  .mail-address{text-align:center}
+  .mail-actions{justify-content:center}
   .pay-steps{text-align:start}
   footer{text-align:center}
   .wa-float{inset-inline-end:14px;padding:12px 16px;font-size:14px}
@@ -328,7 +336,7 @@ footer{padding-bottom:110px}
     <div class="faq" id="faqList"><details><summary>价格为什么要询价？</summary><p>不同国家的版本、插头、电压与保修不同，价格也随库存变动。把产品加入询价清单复制发送，我们按你的国家确认总价后再付款，避免买错版本。</p></details><details><summary>IPL 脱毛仪人人能用吗？</summary><p>不是。IPL 需要毛发与皮肤有足够色差，通常不适用于很浅的毛发或很深的肤色，也不能用于纹身、痣等部位。使用前务必阅读说明书并做皮肤测试。</p></details><details><summary>Dyson 设备能全球通用电压吗？</summary><p>多数 Dyson 造型设备为单一地区电压设计，应在购买地区使用。询价时请告诉我们使用国家，我们匹配正确版本。</p></details><details><summary>是正品吗？保修怎么办？</summary><p>我们按询价确认的型号与版本供货；保修政策以品牌在你所在地区的条款为准，下单前会在询价回复中写明。</p></details></div>
   </div></section>
   <section id="contact" style="padding-top:10px"><div class="wrap">
-    <div class="sec-head"><div><div class="eyebrow">WhatsApp · WeChat</div><h2 data-i="contactTitle">联系客服，确认后再付款</h2></div><p data-i="contactLede">价格、库存、版本先在 WhatsApp 或微信确认，确认总价后再付款，避免买错电压与插头。</p></div>
+    <div class="sec-head"><div><div class="eyebrow">WhatsApp · WeChat · Email</div><h2 data-i="contactTitle">联系客服，确认后再付款</h2></div><p data-i="contactLede">价格、库存、版本先在 WhatsApp 或微信确认，确认总价后再付款，避免买错电压与插头。</p></div>
     <div class="contact-grid">
       <article class="contact-card">
         <h3 data-i="waTitle">WhatsApp 客服</h3>
@@ -352,6 +360,16 @@ footer{padding-bottom:110px}
         <span class="wa-number" dir="ltr">996083182</span>
         <button class="btn wx-btn wx-copy" type="button"><span data-i="wxCopy">复制微信号</span></button>
       </article>
+      <article class="contact-card">
+        <h3 data-i="mailTitle">邮箱客服</h3>
+        <p data-i="mailDesc">不方便用 WhatsApp 或微信时，可以发邮件咨询。写明产品名称和你所在的国家，我们回复价格、库存、插头与电压版本。</p>
+        <p class="wx-id-label" data-i="mailLabel">客服邮箱</p>
+        <a class="mail-address" href="mailto:pchenyang721@gmail.com" dir="ltr">pchenyang721@gmail.com</a>
+        <div class="mail-actions">
+          <a class="btn mail-btn" id="mailBtn" href="mailto:pchenyang721@gmail.com"><span data-i="mailBtn">发送邮件</span></a>
+          <button class="btn light mail-copy" type="button"><span data-i="mailCopy">复制邮箱</span></button>
+        </div>
+      </article>
       <article class="contact-card pay">
         <h3 data-i="payTitle">付款方式</h3>
         <ol class="pay-steps">
@@ -366,7 +384,7 @@ footer{padding-bottom:110px}
 </main>
 
 <footer><div class="wrap">
-  <span data-i="footContact">客服 WhatsApp：</span><a href="https://wa.me/8613244859992" target="_blank" rel="noopener" dir="ltr">+86 132 4485 9992</a> · <span data-i="footWeChat">客服微信：</span><span dir="ltr">996083182</span><br>
+  <span data-i="footContact">客服 WhatsApp：</span><a href="https://wa.me/8613244859992" target="_blank" rel="noopener" dir="ltr">+86 132 4485 9992</a> · <span data-i="footWeChat">客服微信：</span><span dir="ltr">996083182</span> · <span data-i="footMail">客服邮箱：</span><a href="mailto:pchenyang721@gmail.com" dir="ltr">pchenyang721@gmail.com</a><br>
   <b style="color:var(--ink)">VELORA</b> — <span data-i="foot1">Dyson、Philips、Braun 及各产品名称为其各自权利人的商标，本站为独立零售展示站，与上述品牌无隶属关系。</span><br>
   <span data-i="foot2">*品牌宣称数据，个体效果因人而异。IPL 使用前请阅读说明书、确认肤色与毛发适用范围并做皮肤测试。价格、库存、电压与插头版本以询价回复为准。</span>
 </div></footer>
@@ -379,6 +397,7 @@ footer{padding-bottom:110px}
     <div id="inqList"><p class="note" style="margin-top:18px">清单还是空的，去挑几款产品吧。</p></div>
     <a class="btn wa-btn" id="waSendBtn" href="https://wa.me/8613244859992" target="_blank" rel="noopener"><span data-i="waSend">通过 WhatsApp 发送询价</span></a>
     <button class="btn wx-btn wx-copy" type="button"><span data-i="wxCopy">复制微信号</span></button>
+    <a class="btn mail-btn" id="mailSendBtn" href="mailto:pchenyang721@gmail.com"><span data-i="mailSend">通过邮件发送询价</span></a>
     <button class="btn accent" id="copyBtn" type="button" data-i="copyInq">复制询价文本</button>
     <button class="btn light" id="clearBtn" type="button" data-i="clearInq">清空清单</button>
   </aside>
@@ -660,7 +679,20 @@ ja:{waDesc:"WhatsAppでQRコードをスキャンして相談を始めるか、�
 ar:{waDesc:"امسح رمز QR في WhatsApp لبدء المحادثة، أو اضغط الزر بالأسفل. أرسل اسم المنتج وبلدك، وسنرد بالسعر والمخزون ونوع القابس والجهد.",waScan:"امسح رمز QR للمحادثة على WhatsApp",waNumLabel:"رقم WhatsApp"}
 };
 Object.keys(WAQR).forEach(function(k){if(T[k])Object.keys(WAQR[k]).forEach(function(key){T[k][key]=WAQR[k][key]})});
+
+/* Email customer service (pchenyang721@gmail.com), all languages. */
+var EM={
+zh:{mailTitle:"邮箱客服",mailDesc:"不方便用 WhatsApp 或微信时，可以发邮件咨询。写明产品名称和你所在的国家，我们回复价格、库存、插头与电压版本。",mailLabel:"客服邮箱",mailBtn:"发送邮件",mailCopy:"复制邮箱",mailCopied:"邮箱已复制：pchenyang721@gmail.com",footMail:"客服邮箱：",mailSubject:"VELORA 产品询价",mailHello:"你好，我想咨询 VELORA 产品价格。\n产品：\n国家：",mailSend:"通过邮件发送询价",contactLede:"价格、库存、版本先在 WhatsApp、微信或邮件确认，确认总价后再付款，避免买错电压与插头。",pay1:"把产品加入询价清单，通过 WhatsApp、微信或邮件发送给客服。",pay3:"确认无误后，按客服在 WhatsApp、微信或邮件中提供的付款方式完成付款。",payNote:"付款前请核对总金额与收款方信息；如有疑问，先通过 WhatsApp、微信或邮件与客服确认。",inqNote:"把想要的产品加进来，点下方按钮通过 WhatsApp 或邮件发给客服，或复制询价文本发到微信（微信号 996083182），并注明你的国家——我们回复价格、库存与版本。"},
+en:{mailTitle:"Email support",mailDesc:"Prefer email? Write to us with the product name and your country; we reply with price, stock, plug and voltage version.",mailLabel:"Support email",mailBtn:"Send email",mailCopy:"Copy email",mailCopied:"Email copied: pchenyang721@gmail.com",footMail:"Email support: ",mailSubject:"VELORA product inquiry",mailHello:"Hello, I would like to ask about VELORA product prices.\nProduct: \nCountry: ",mailSend:"Send inquiry by email",contactLede:"Confirm price, stock and version on WhatsApp, WeChat or email first, then pay the confirmed total — no wrong voltage or plug.",pay1:"Add products to your inquiry list and send it to us on WhatsApp, WeChat or email.",pay3:"Once everything is confirmed, pay using the payment method our support sends you on WhatsApp, WeChat or email.",payNote:"Before paying, check the total amount and payee details; if anything is unclear, ask us on WhatsApp, WeChat or email first.",inqNote:"Add the products you want, send them via WhatsApp or email with the buttons below, or copy the inquiry text and send it on WeChat (ID 996083182) with your country — we reply with price, stock and version."},
+es:{mailTitle:"Soporte por correo",mailDesc:"¿Prefieres el correo? Escríbenos con el producto y tu país; respondemos con precio, stock, enchufe y voltaje.",mailLabel:"Correo de soporte",mailBtn:"Enviar correo",mailCopy:"Copiar correo",mailCopied:"Correo copiado: pchenyang721@gmail.com",footMail:"Soporte por correo: ",mailSubject:"Consulta de productos VELORA",mailHello:"Hola, quiero consultar precios de productos VELORA.\nProducto: \nPaís: ",mailSend:"Enviar consulta por correo",contactLede:"Confirma precio, stock y versión por WhatsApp, WeChat o correo y paga el total confirmado, sin errores de voltaje o enchufe.",pay1:"Añade productos a tu consulta y envíala por WhatsApp, WeChat o correo.",pay3:"Con todo confirmado, paga con el método que te envíe nuestro soporte por WhatsApp, WeChat o correo.",payNote:"Antes de pagar, verifica el importe total y los datos del destinatario; ante cualquier duda, pregunta por WhatsApp, WeChat o correo.",inqNote:"Añade los productos, envíalos por WhatsApp o correo con los botones, o copia el texto y envíalo por WeChat (ID 996083182) con tu país."},
+fr:{mailTitle:"Support par e-mail",mailDesc:"Vous préférez l’e-mail ? Écrivez-nous avec le produit et votre pays ; nous répondons avec prix, stock, prise et tension.",mailLabel:"E-mail du support",mailBtn:"Envoyer un e-mail",mailCopy:"Copier l’e-mail",mailCopied:"E-mail copié : pchenyang721@gmail.com",footMail:"Support e-mail : ",mailSubject:"Demande de prix VELORA",mailHello:"Bonjour, je souhaite des informations sur les prix VELORA.\nProduit : \nPays : ",mailSend:"Envoyer la demande par e-mail",contactLede:"Confirmez prix, stock et version sur WhatsApp, WeChat ou par e-mail, puis payez le total confirmé — sans erreur de tension ou de prise.",pay1:"Ajoutez les produits à votre demande et envoyez-la sur WhatsApp, WeChat ou par e-mail.",pay3:"Une fois tout confirmé, payez avec le moyen envoyé par notre support sur WhatsApp, WeChat ou par e-mail.",payNote:"Avant de payer, vérifiez le montant total et le bénéficiaire ; en cas de doute, demandez-nous sur WhatsApp, WeChat ou par e-mail.",inqNote:"Ajoutez les produits, envoyez-les via WhatsApp ou par e-mail avec les boutons, ou copiez le texte et envoyez-le sur WeChat (ID 996083182) avec votre pays."},
+de:{mailTitle:"E-Mail-Support",mailDesc:"Lieber per E-Mail? Produktname und Land senden; wir antworten mit Preis, Bestand, Stecker und Spannung.",mailLabel:"Support-E-Mail",mailBtn:"E-Mail senden",mailCopy:"E-Mail kopieren",mailCopied:"E-Mail kopiert: pchenyang721@gmail.com",footMail:"E-Mail-Support: ",mailSubject:"VELORA Produktanfrage",mailHello:"Hallo, ich möchte mich nach VELORA-Preisen erkundigen.\nProdukt: \nLand: ",mailSend:"Anfrage per E-Mail senden",contactLede:"Preis, Bestand und Version zuerst per WhatsApp, WeChat oder E-Mail bestätigen, dann den bestätigten Gesamtbetrag zahlen.",pay1:"Produkte zur Anfrageliste hinzufügen und per WhatsApp, WeChat oder E-Mail senden.",pay3:"Nach der Bestätigung mit der Zahlungsmethode zahlen, die unser Support per WhatsApp, WeChat oder E-Mail sendet.",payNote:"Vor der Zahlung Gesamtbetrag und Empfänger prüfen; bei Fragen zuerst per WhatsApp, WeChat oder E-Mail nachfragen.",inqNote:"Produkte hinzufügen, per WhatsApp oder E-Mail senden oder den Anfragetext kopieren und per WeChat (ID 996083182) mit Ihrem Land senden."},
+ja:{mailTitle:"メールサポート",mailDesc:"メールでもご相談いただけます。商品名とお住まいの国を送っていただければ、価格・在庫・プラグ・電圧バージョンをお返事します。",mailLabel:"サポートメール",mailBtn:"メールを送る",mailCopy:"メールアドレスをコピー",mailCopied:"メールアドレスをコピーしました：pchenyang721@gmail.com",footMail:"メールサポート：",mailSubject:"VELORA製品の価格問い合わせ",mailHello:"こんにちは、VELORA製品の価格を教えてください。\n商品：\n国：",mailSend:"メールで問い合わせを送る",contactLede:"価格・在庫・バージョンをWhatsApp、WeChatまたはメールで確認してから、確定した合計をお支払いください。",pay1:"商品を問い合わせリストに入れ、WhatsApp、WeChatまたはメールで送信します。",pay3:"確認後、サポートがWhatsApp、WeChatまたはメールで送る支払い方法でお支払いください。",payNote:"支払い前に合計金額と受取人情報をご確認ください。不明点はWhatsApp、WeChatまたはメールでご相談ください。",inqNote:"商品を追加し、下のボタンでWhatsAppまたはメール送信するか、問い合わせ文をコピーしてWeChat（ID 996083182）へ国名と一緒に送ってください。"},
+ar:{mailTitle:"دعم البريد الإلكتروني",mailDesc:"تفضل البريد الإلكتروني؟ اكتب لنا اسم المنتج وبلدك، وسنرد بالسعر والمخزون ونوع القابس والجهد.",mailLabel:"بريد الدعم",mailBtn:"إرسال بريد إلكتروني",mailCopy:"نسخ البريد",mailCopied:"تم نسخ البريد: pchenyang721@gmail.com",footMail:"دعم البريد: ",mailSubject:"استفسار عن منتجات VELORA",mailHello:"مرحباً، أود الاستفسار عن أسعار منتجات VELORA.\nالمنتج: \nالبلد: ",mailSend:"إرسال الاستفسار بالبريد",contactLede:"أكّد السعر والمخزون والإصدار عبر WhatsApp أو WeChat أو البريد أولاً، ثم ادفع الإجمالي المؤكد.",pay1:"أضف المنتجات إلى قائمة الاستفسار وأرسلها عبر WhatsApp أو WeChat أو البريد.",pay3:"بعد التأكيد، ادفع بطريقة الدفع التي يرسلها الدعم عبر WhatsApp أو WeChat أو البريد.",payNote:"قبل الدفع، تحقق من المبلغ الإجمالي وبيانات المستلم؛ وإذا كان أي شيء غير واضح، اسألنا عبر WhatsApp أو WeChat أو البريد أولاً.",inqNote:"أضف المنتجات وأرسلها عبر WhatsApp أو البريد بالأزرار بالأسفل، أو انسخ نص الاستفسار وأرسله على WeChat (المعرف 996083182) مع بلدك."}
+};
+Object.keys(EM).forEach(function(k){if(T[k])Object.keys(EM[k]).forEach(function(key){T[k][key]=EM[k][key]})});
 var WECHAT_ID="996083182";
+var MAIL="pchenyang721@gmail.com";
 var WA_BASE="https://wa.me/8613244859992";
 
 var lang="zh", filter="all", query="", inquiry={}, currentId=null, dcat="all", dquery="";
@@ -703,6 +735,7 @@ function renderStatic(){
   el("faqList").innerHTML=t().faq.map(function(f){return "<details><summary>"+f[0]+"</summary><p>"+f[1]+"</p></details>"}).join("");
   var waHello=WA_BASE+"?text="+encodeURIComponent(t().waHello);
   el("waChatBtn").href=waHello;el("waFloat").href=waHello;
+  el("mailBtn").href="mailto:"+MAIL+"?subject="+encodeURIComponent(t().mailSubject)+"&body="+encodeURIComponent(t().mailHello);
 }
 function inquiryText(){
   var ids=Object.keys(inquiry);
@@ -774,6 +807,7 @@ function renderInq(){
   document.querySelectorAll("[data-inc]").forEach(function(b){b.onclick=function(){inquiry[b.getAttribute("data-inc")]++;renderInq()}});
   document.querySelectorAll("[data-dec]").forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-dec");inquiry[id]--;if(inquiry[id]<=0)delete inquiry[id];renderInq()}});
   el("waSendBtn").href=WA_BASE+"?text="+encodeURIComponent(inquiryText());
+  el("mailSendBtn").href="mailto:"+MAIL+"?subject="+encodeURIComponent(t().mailSubject)+"&body="+encodeURIComponent(inquiryText());
 }
 function openModal(id){
   currentId=id;var p=prod(id);
@@ -788,16 +822,18 @@ function closeModal(){el("modal").classList.remove("open");el("modal").setAttrib
 function setLang(l){lang=l;el("langSel").value=l;renderStatic();renderInq();if(currentId&&el("modal").classList.contains("open"))openModal(currentId)}
 
 
-document.querySelectorAll(".wx-copy").forEach(function(b){b.onclick=function(){
+function copyValue(value,msg){
   if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(WECHAT_ID).then(function(){toast(t().wxCopied)},function(){fallbackCopyId()});
-  }else fallbackCopyId();
-}});
-function fallbackCopyId(){
-  var ta=document.createElement("textarea");ta.value=WECHAT_ID;document.body.appendChild(ta);ta.select();
-  try{document.execCommand("copy");toast(t().wxCopied)}catch(e){toast(t().copyFail)}
+    navigator.clipboard.writeText(value).then(function(){toast(msg)},function(){fallbackCopyValue(value,msg)});
+  }else fallbackCopyValue(value,msg);
+}
+function fallbackCopyValue(value,msg){
+  var ta=document.createElement("textarea");ta.value=value;document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");toast(msg)}catch(e){toast(t().copyFail)}
   document.body.removeChild(ta);
 }
+document.querySelectorAll(".wx-copy").forEach(function(b){b.onclick=function(){copyValue(WECHAT_ID,t().wxCopied)}});
+document.querySelectorAll(".mail-copy").forEach(function(b){b.onclick=function(){copyValue(MAIL,t().mailCopied)}});
 el("langSel").onchange=function(e){setLang(e.target.value)};
 el("dysonSearch").oninput=function(e){dquery=e.target.value.toLowerCase();renderDyson()};
 el("shopSearch").oninput=function(e){query=e.target.value.toLowerCase();renderShop()};
