@@ -190,6 +190,22 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);f
 .wx-qr img{display:block;width:min(100%,240px);height:auto;margin:0 auto;border-radius:8px}
 .wx-qr figcaption{color:#555;font-size:13px;font-weight:700;margin-top:10px;line-height:1.5}
 @media(prefers-color-scheme:dark){.btn.mail-btn{color:#1c120a}.btn.wa-btn{background:#25d366;color:#07331a}.btn.wa-btn:hover{background:#1faa55;color:#fff}.btn.wx-btn{background:#07c160;color:#fff}.btn.wx-btn:hover{background:#06a854}}
+.policy{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.policy-row{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:26px 30px;border-bottom:1px solid var(--line)}
+.policy-row:last-child{border-bottom:0}
+.policy-row h3{font-family:Georgia,"Songti SC","STSong","SimSun",serif;font-size:23px;margin:0;font-weight:600;line-height:1.3}
+.policy-row p{color:var(--muted);line-height:1.75;margin:0;font-size:16px}
+.policy-cta{margin-top:20px}
+.policy-cta .btn{min-height:52px;padding:0 26px}
+.review-panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:40px 36px;text-align:center}
+.review-mark{font-family:Georgia,"Songti SC",serif;font-size:64px;line-height:.6;color:var(--accent);display:block;margin-bottom:18px}
+.review-panel h2{margin-top:0}
+.review-panel>p{color:var(--muted);line-height:1.75;font-size:16.5px;max-width:680px;margin:16px auto 0}
+.review-steps{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:26px auto 0;max-width:860px}
+.review-step{background:var(--surface2);border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;line-height:1.45}
+.review-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.review-actions .btn{min-height:52px;padding:0 26px}
+@media(max-width:700px){.policy-row{grid-template-columns:1fr;gap:8px;padding:22px;text-align:center}.policy-cta{text-align:center}.policy-cta .btn{width:100%}.review-panel{padding:32px 22px}.review-actions .btn{flex:1 1 100%}}
 .pay-steps{margin:0 0 18px;padding:0;list-style:none;counter-reset:pay}
 .pay-steps li{counter-increment:pay;position:relative;padding:12px 0 12px 46px;border-bottom:1px solid var(--line);line-height:1.65}
 .pay-steps li:last-child{border-bottom:0}
@@ -352,6 +368,16 @@ footer{padding-bottom:110px}
     <div class="sec-head"><div><div class="eyebrow">FAQ</div><h2 data-i="faqTitle">下单前先看这几条</h2></div></div>
     <div class="faq" id="faqList"><details><summary>价格为什么要询价？</summary><p>不同国家的版本、插头、电压与保修不同，价格也随库存变动。把产品加入询价清单复制发送，我们按你的国家确认总价后再付款，避免买错版本。</p></details><details><summary>IPL 脱毛仪人人能用吗？</summary><p>不是。IPL 需要毛发与皮肤有足够色差，通常不适用于很浅的毛发或很深的肤色，也不能用于纹身、痣等部位。使用前务必阅读说明书并做皮肤测试。</p></details><details><summary>Dyson 设备能全球通用电压吗？</summary><p>多数 Dyson 造型设备为单一地区电压设计，应在购买地区使用。询价时请告诉我们使用国家，我们匹配正确版本。</p></details><details><summary>是正品吗？保修怎么办？</summary><p>我们按询价确认的型号与版本供货；保修政策以品牌在你所在地区的条款为准，下单前会在询价回复中写明。</p></details></div>
   </div></section>
+  <section id="shipping" style="padding-top:10px"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow" data-i="shipEyebrow">发货与售后</div><h2 data-i="shipTitle">运费与时效，询价时按国家确认</h2></div><p data-i="shipLede">不同国家的运费和配送时效不同。下单前把收货国家告诉客服，我们在询价回复中确认运费与预计时效，确认后再付款。</p></div>
+    <div class="policy">
+      <div class="policy-row"><h3 data-i="ship1t">运费：按收货国家确认</h3><p data-i="ship1p">运费不预先统一标价。询价时按你的收货国家确认，并与产品价格一起写明总价，确认后再付款。</p></div>
+      <div class="policy-row"><h3 data-i="ship2t">配送时效：按国家不同</h3><p data-i="ship2p">配送时效因收货国家而异。询价时客服会告知你所在国家的预计时效，请以询价回复为准。</p></div>
+      <div class="policy-row"><h3 data-i="ship3t">售后与保修：联系客服</h3><p data-i="ship3p">收到货后如有售后或保修问题，通过 WhatsApp、微信或邮箱联系客服，我们协助处理；保修以品牌在你所在地区的条款为准。</p></div>
+    </div>
+    <div class="policy-cta"><a class="btn accent" href="#contact" data-i="shipCta">联系客服确认运费与时效</a></div>
+  </div></section>
+
   <section id="about" style="padding-top:10px"><div class="wrap">
     <div class="about-grid">
       <figure class="about-photo">
@@ -364,6 +390,25 @@ footer{padding-bottom:110px}
         <p data-i="aboutP1">QUANYINGLIAN 专注 Dyson 造型设备、飞利浦 Lumea 与博朗 Silk·expert 脱毛仪的零售展示与询价服务。价格、库存、插头与电压版本先确认、再付款，帮你买对适合所在国家的版本。</p>
         <p data-i="aboutP2">下单前有任何疑问，可通过 WhatsApp、微信或邮件联系客服；我们按你所在的国家回复价格、库存与版本信息。</p>
         <a class="btn accent" href="#contact" data-i="aboutCta">联系客服</a>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="reviews" style="padding-top:10px"><div class="wrap">
+    <div class="review-panel">
+      <span class="review-mark" aria-hidden="true">“</span>
+      <div class="eyebrow" data-i="revEyebrow">客户评价</div>
+      <h2 data-i="revTitle">真实评价征集中</h2>
+      <p data-i="revP">我们只展示经核实的已购客户评价，目前还没有评价上站。已经购买的客户，欢迎分享你的使用体验——审核后会在这里展示。</p>
+      <div class="review-steps">
+        <span class="review-step" data-i="revStep1">1 · 通过 WhatsApp、微信或邮箱发送评价</span>
+        <span class="review-step" data-i="revStep2">2 · 写明产品、所在国家与使用体验</span>
+        <span class="review-step" data-i="revStep3">3 · 核对购买信息，审核后上站</span>
+      </div>
+      <div class="review-actions">
+        <a class="btn wa-btn" id="revWaBtn" href="https://wa.me/8613244859992" target="_blank" rel="noopener"><span data-i="revWaBtn">在 WhatsApp 留评</span></a>
+        <button class="btn wx-btn wx-copy" type="button"><span data-i="revWxBtn">复制微信号留评</span></button>
+        <a class="btn mail-btn" id="revMailBtn" href="mailto:pchenyang721@gmail.com"><span data-i="revMailBtn">通过邮件留评</span></a>
       </div>
     </div>
   </div></section>
@@ -798,6 +843,19 @@ ja:{navAbout:"会社概要",aboutEyebrow:"会社紹介",aboutTitle:"QUANYINGLIAN
 ar:{navAbout:"من نحن",aboutEyebrow:"شركتنا",aboutTitle:"حول QUANYINGLIAN",aboutP1:"تعرض QUANYINGLIAN وتوفر عند الاستفسار أجهزة تصفيف Dyson وأجهزة IPL من Philips Lumea وBraun Silk·expert. يتم تأكيد السعر والمخزون والقابس والجهد قبل الدفع، لتحصل على الإصدار المناسب لبلدك.",aboutP2:"لديك سؤال قبل الطلب؟ تواصل معنا عبر WhatsApp أو WeChat أو البريد الإلكتروني، وسنرد بالسعر والمخزون والإصدار المناسب لبلدك.",aboutCta:"تواصل مع الدعم",aboutCaption:"مكتب استقبال QUANYINGLIAN"}
 };
 Object.keys(AB).forEach(function(k){if(T[k])Object.keys(AB[k]).forEach(function(key){T[k][key]=AB[k][key]})});
+
+/* Shipping & after-sales + real-review solicitation, all languages.
+   No invented free shipping, delivery days, warranty years, reviews or ratings. */
+var SR={
+zh:{shipEyebrow:"发货与售后",shipTitle:"运费与时效，询价时按国家确认",shipLede:"不同国家的运费和配送时效不同。下单前把收货国家告诉客服，我们在询价回复中确认运费与预计时效，确认后再付款。",ship1t:"运费：按收货国家确认",ship1p:"运费不预先统一标价。询价时按你的收货国家确认，并与产品价格一起写明总价，确认后再付款。",ship2t:"配送时效：按国家不同",ship2p:"配送时效因收货国家而异。询价时客服会告知你所在国家的预计时效，请以询价回复为准。",ship3t:"售后与保修：联系客服",ship3p:"收到货后如有售后或保修问题，通过 WhatsApp、微信或邮箱联系客服，我们协助处理；保修以品牌在你所在地区的条款为准。",shipCta:"联系客服确认运费与时效",revEyebrow:"客户评价",revTitle:"真实评价征集中",revP:"我们只展示经核实的已购客户评价，目前还没有评价上站。已经购买的客户，欢迎分享你的使用体验——审核后会在这里展示。",revStep1:"1 · 通过 WhatsApp、微信或邮箱发送评价",revStep2:"2 · 写明产品、所在国家与使用体验",revStep3:"3 · 核对购买信息，审核后上站",revWaBtn:"在 WhatsApp 留评",revWxBtn:"复制微信号留评",revMailBtn:"通过邮件留评",revHello:"你好，我是已购客户，想分享使用评价。\n产品：\n国家：\n评价：",revSubject:"QUANYINGLIAN 客户评价"},
+en:{shipEyebrow:"Shipping & after-sales",shipTitle:"Shipping cost & timing confirmed by country",shipLede:"Shipping cost and delivery time differ by destination country. Tell us your country before ordering — we confirm shipping and the estimated delivery time in our inquiry reply, and you pay only after confirmation.",ship1t:"Shipping cost: confirmed for your country",ship1p:"There is no single flat shipping rate. When you inquire, we confirm shipping for your destination country and state the total together with the product price before you pay.",ship2t:"Delivery time: varies by country",ship2p:"Delivery time depends on the destination country. Our support will tell you the estimated delivery time for your country when you inquire — please go by that reply.",ship3t:"After-sales & warranty: contact support",ship3p:"If anything comes up after delivery, contact us on WhatsApp, WeChat or email and we will help. Warranty follows the brand's terms in your region.",shipCta:"Ask support about shipping & timing",revEyebrow:"Customer reviews",revTitle:"Real reviews wanted",revP:"We only publish verified reviews from customers who bought from us, and none are published yet. If you have purchased, we would love to hear how it went — approved reviews will appear here.",revStep1:"1 · Send your review on WhatsApp, WeChat or email",revStep2:"2 · Include the product, your country and your experience",revStep3:"3 · We verify the purchase, then publish after review",revWaBtn:"Review on WhatsApp",revWxBtn:"Copy WeChat ID to review",revMailBtn:"Review by email",revHello:"Hello, I bought from QUANYINGLIAN and would like to share a review.\nProduct: \nCountry: \nReview: ",revSubject:"QUANYINGLIAN customer review"},
+es:{shipEyebrow:"Envío y posventa",shipTitle:"Envío y plazos confirmados según tu país",shipLede:"El coste y el plazo de envío varían según el país de destino. Dinos tu país antes de pedir: confirmamos el envío y el plazo estimado en la respuesta a tu consulta, y pagas solo tras la confirmación.",ship1t:"Coste de envío: según tu país",ship1p:"No hay una tarifa única. Al consultar, confirmamos el envío para tu país y el total junto con el precio del producto antes de que pagues.",ship2t:"Plazo de entrega: varía por país",ship2p:"El plazo depende del país de destino. Al consultar, nuestro soporte te indicará el plazo estimado para tu país; guíate por esa respuesta.",ship3t:"Posventa y garantía: contacta con soporte",ship3p:"Si surge algo tras la entrega, escríbenos por WhatsApp, WeChat o correo y te ayudamos. La garantía sigue los términos de la marca en tu región.",shipCta:"Preguntar por envío y plazos",revEyebrow:"Opiniones de clientes",revTitle:"Buscamos opiniones reales",revP:"Solo publicamos opiniones verificadas de clientes que nos compraron, y aún no hay ninguna publicada. Si ya compraste, cuéntanos tu experiencia: las opiniones aprobadas aparecerán aquí.",revStep1:"1 · Envía tu opinión por WhatsApp, WeChat o correo",revStep2:"2 · Indica producto, país y tu experiencia",revStep3:"3 · Verificamos la compra y publicamos tras revisión",revWaBtn:"Opinar por WhatsApp",revWxBtn:"Copiar ID de WeChat para opinar",revMailBtn:"Opinar por correo",revHello:"Hola, compré en QUANYINGLIAN y quiero compartir mi opinión.\nProducto: \nPaís: \nOpinión: ",revSubject:"Opinión de cliente QUANYINGLIAN"},
+fr:{shipEyebrow:"Livraison et après-vente",shipTitle:"Frais et délais confirmés selon votre pays",shipLede:"Les frais et délais de livraison varient selon le pays de destination. Indiquez votre pays avant de commander : nous confirmons les frais et le délai estimé dans notre réponse, et vous ne payez qu'après confirmation.",ship1t:"Frais de livraison : selon votre pays",ship1p:"Pas de tarif unique. Lors de votre demande, nous confirmons les frais pour votre pays et le total avec le prix du produit, avant le paiement.",ship2t:"Délai de livraison : selon le pays",ship2p:"Le délai dépend du pays de destination. Notre support vous indiquera le délai estimé pour votre pays lors de votre demande ; fiez-vous à cette réponse.",ship3t:"Après-vente et garantie : contactez le support",ship3p:"En cas de souci après la livraison, écrivez-nous sur WhatsApp, WeChat ou par e-mail, nous vous aiderons. La garantie suit les conditions de la marque dans votre région.",shipCta:"Demander frais et délais au support",revEyebrow:"Avis clients",revTitle:"Avis réels recherchés",revP:"Nous ne publions que des avis vérifiés de clients ayant acheté chez nous, et aucun n'est encore publié. Si vous avez acheté, racontez votre expérience : les avis approuvés apparaîtront ici.",revStep1:"1 · Envoyez votre avis sur WhatsApp, WeChat ou par e-mail",revStep2:"2 · Indiquez le produit, votre pays et votre expérience",revStep3:"3 · Nous vérifions l'achat, puis publions après contrôle",revWaBtn:"Donner un avis sur WhatsApp",revWxBtn:"Copier l'ID WeChat pour un avis",revMailBtn:"Donner un avis par e-mail",revHello:"Bonjour, j'ai acheté chez QUANYINGLIAN et je souhaite partager mon avis.\nProduit : \nPays : \nAvis : ",revSubject:"Avis client QUANYINGLIAN"},
+de:{shipEyebrow:"Versand & Kundendienst",shipTitle:"Versandkosten & Lieferzeit je nach Land bestätigt",shipLede:"Versandkosten und Lieferzeit unterscheiden sich je nach Zielland. Nennen Sie uns Ihr Land vor der Bestellung — wir bestätigen Versand und geschätzte Lieferzeit in unserer Antwort, gezahlt wird erst nach Bestätigung.",ship1t:"Versandkosten: für Ihr Land bestätigt",ship1p:"Es gibt keinen einheitlichen Versandtarif. Bei Ihrer Anfrage bestätigen wir den Versand für Ihr Zielland und den Gesamtbetrag zusammen mit dem Produktpreis, bevor Sie zahlen.",ship2t:"Lieferzeit: je nach Land verschieden",ship2p:"Die Lieferzeit hängt vom Zielland ab. Unser Support nennt Ihnen bei der Anfrage die geschätzte Lieferzeit für Ihr Land — bitte richten Sie sich nach dieser Antwort.",ship3t:"Kundendienst & Garantie: Support kontaktieren",ship3p:"Falls nach der Lieferung etwas ist, schreiben Sie uns per WhatsApp, WeChat oder E-Mail — wir helfen. Die Garantie richtet sich nach den Markenbedingungen Ihrer Region.",shipCta:"Support zu Versand & Lieferzeit fragen",revEyebrow:"Kundenbewertungen",revTitle:"Echte Bewertungen gesucht",revP:"Wir veröffentlichen nur geprüfte Bewertungen von Kunden, die bei uns gekauft haben — bisher ist noch keine veröffentlicht. Haben Sie gekauft? Erzählen Sie uns von Ihrer Erfahrung; freigegebene Bewertungen erscheinen hier.",revStep1:"1 · Bewertung per WhatsApp, WeChat oder E-Mail senden",revStep2:"2 · Produkt, Land und Ihre Erfahrung angeben",revStep3:"3 · Wir prüfen den Kauf und veröffentlichen nach Freigabe",revWaBtn:"Per WhatsApp bewerten",revWxBtn:"WeChat-ID zum Bewerten kopieren",revMailBtn:"Per E-Mail bewerten",revHello:"Hallo, ich habe bei QUANYINGLIAN gekauft und möchte eine Bewertung teilen.\nProdukt: \nLand: \nBewertung: ",revSubject:"QUANYINGLIAN Kundenbewertung"},
+ja:{shipEyebrow:"配送とアフターサービス",shipTitle:"送料と配送日数は国ごとに見積りで確認",shipLede:"送料と配送日数はお届け先の国によって異なります。ご注文前に国名をお知らせください。見積り回答で送料と配送目安を確認してからお支払いいただけます。",ship1t:"送料：お届け先の国で確認",ship1p:"送料は一律ではありません。お問い合わせ時に、お届け先の国向けの送料と商品価格を含む合計をお支払い前にご案内します。",ship2t:"配送日数：国によって異なります",ship2p:"配送日数はお届け先の国によって異なります。お問い合わせ時に、お住まいの国向けの配送目安をサポートがお知らせします。その回答をご確認ください。",ship3t:"アフターサービス・保証：サポートへ",ship3p:"お届け後にご不明点があれば、WhatsApp、WeChat、メールでご連絡ください。対応をお手伝いします。保証はお住まいの地域のブランド条件に従います。",shipCta:"送料と配送日数をサポートに確認",revEyebrow:"お客様の声",revTitle:"実際のレビューを募集しています",revP:"当店でご購入いただいたお客様の、確認済みレビューだけを掲載します。現在、掲載中のレビューはまだありません。ご購入済みの方は、ぜひ使用感をお聞かせください。審査後にこちらへ掲載します。",revStep1:"1 · WhatsApp、WeChat、メールでレビューを送信",revStep2:"2 · 商品名・国名・使用感を記載",revStep3:"3 · 購入情報を確認し、審査後に掲載",revWaBtn:"WhatsAppでレビュー",revWxBtn:"レビュー用にWeChat IDをコピー",revMailBtn:"メールでレビュー",revHello:"こんにちは。QUANYINGLIANで購入し、レビューを共有したいです。\n商品：\n国：\nレビュー：",revSubject:"QUANYINGLIAN お客様レビュー"},
+ar:{shipEyebrow:"الشحن وخدمة ما بعد البيع",shipTitle:"تكلفة الشحن ومدته تُؤكد حسب بلدك",shipLede:"تختلف تكلفة الشحن ومدة التوصيل حسب بلد الوجهة. أخبرنا ببلدك قبل الطلب — نؤكد الشحن والمدة التقديرية في رد الاستفسار، ولا تدفع إلا بعد التأكيد.",ship1t:"تكلفة الشحن: تُؤكد لبلدك",ship1p:"لا توجد تعرفة شحن موحدة. عند الاستفسار نؤكد الشحن إلى بلدك والإجمالي مع سعر المنتج قبل أن تدفع.",ship2t:"مدة التوصيل: تختلف حسب البلد",ship2p:"تعتمد مدة التوصيل على بلد الوجهة. سيخبرك الدعم عند الاستفسار بالمدة التقديرية لبلدك — اعتمد على ذلك الرد.",ship3t:"ما بعد البيع والضمان: تواصل مع الدعم",ship3p:"إذا حدث أي شيء بعد الاستلام، تواصل معنا عبر WhatsApp أو WeChat أو البريد وسنساعدك. يخضع الضمان لشروط العلامة في منطقتك.",shipCta:"اسأل الدعم عن الشحن والمدة",revEyebrow:"آراء العملاء",revTitle:"نبحث عن آراء حقيقية",revP:"ننشر فقط آراء موثقة من عملاء اشتروا منا، ولا يوجد أي رأي منشور بعد. إذا اشتريت منا، شاركنا تجربتك — ستظهر الآراء المعتمدة هنا.",revStep1:"1 · أرسل رأيك عبر WhatsApp أو WeChat أو البريد",revStep2:"2 · اذكر المنتج وبلدك وتجربتك",revStep3:"3 · نتحقق من الشراء ثم ننشر بعد المراجعة",revWaBtn:"قيّم عبر WhatsApp",revWxBtn:"انسخ معرف WeChat للتقييم",revMailBtn:"قيّم بالبريد الإلكتروني",revHello:"مرحباً، اشتريت من QUANYINGLIAN وأود مشاركة رأيي.\nالمنتج: \nالبلد: \nالرأي: ",revSubject:"رأي عميل QUANYINGLIAN"}
+};
+Object.keys(SR).forEach(function(k){if(T[k])Object.keys(SR[k]).forEach(function(key){T[k][key]=SR[k][key]})});
 var WECHAT_ID="996083182";
 var MAIL="pchenyang721@gmail.com";
 var WA_BASE="https://wa.me/8613244859992";
@@ -844,13 +902,15 @@ function renderStatic(){
   var waHello=WA_BASE+"?text="+encodeURIComponent(t().waHello);
   el("waChatBtn").href=waHello;el("waFloat").href=waHello;
   el("mailBtn").href="mailto:"+MAIL+"?subject="+encodeURIComponent(t().mailSubject)+"&body="+encodeURIComponent(t().mailHello);
+  el("revWaBtn").href=WA_BASE+"?text="+encodeURIComponent(t().revHello);
+  el("revMailBtn").href="mailto:"+MAIL+"?subject="+encodeURIComponent(t().revSubject)+"&body="+encodeURIComponent(t().revHello);
 }
 function inquiryText(){
   var ids=Object.keys(inquiry);
   var lines=["QUANYINGLIAN inquiry / 询价:","Country / 国家: "+countryLabel()];
   ids.forEach(function(id){lines.push("- "+prod(id).name+" × "+inquiry[id])});
   if(!ids.length)lines.push("- (no product yet)");
-  lines.push("Please confirm price, stock, plug & voltage, and how to pay. / 请确认价格、库存、插头与电压，以及付款方式。");
+  lines.push("Please confirm price, shipping cost, delivery time, stock, plug & voltage, and how to pay. / 请确认价格、运费、配送时效、库存、插头与电压，以及付款方式。");
   return lines.join("\n");
 }
 function renderShop(){
