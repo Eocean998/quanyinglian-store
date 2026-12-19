@@ -696,6 +696,7 @@ var MAIL="pchenyang721@gmail.com";
 var WA_BASE="https://wa.me/8613244859992";
 
 var lang="zh", filter="all", query="", inquiry={}, currentId=null, dcat="all", dquery="";
+var manualLang=false, detectedCountry="";
 function t(){return T[lang]}
 function el(id){return document.getElementById(id)}
 function toast(msg){var x=el("toast");x.textContent=msg;x.classList.add("show");setTimeout(function(){x.classList.remove("show")},2200)}
@@ -739,7 +740,7 @@ function renderStatic(){
 }
 function inquiryText(){
   var ids=Object.keys(inquiry);
-  var lines=["VELORA inquiry / 询价:","Country / 国家: "];
+  var lines=["VELORA inquiry / 询价:","Country / 国家: "+countryLabel()];
   ids.forEach(function(id){lines.push("- "+prod(id).name+" × "+inquiry[id])});
   if(!ids.length)lines.push("- (no product yet)");
   lines.push("Please confirm price, stock, plug & voltage, and how to pay. / 请确认价格、库存、插头与电压，以及付款方式。");
@@ -819,7 +820,13 @@ function openModal(id){
   el("modal").classList.add("open");el("modal").setAttribute("aria-hidden","false");
 }
 function closeModal(){el("modal").classList.remove("open");el("modal").setAttribute("aria-hidden","true")}
-function setLang(l){lang=l;el("langSel").value=l;renderStatic();renderInq();if(currentId&&el("modal").classList.contains("open"))openModal(currentId)}
+var TITLES={zh:"VELORA · Dyson / Philips / Braun 美容科技独立站",en:"VELORA · Dyson / Philips / Braun Beauty Tech Store",es:"VELORA · Dyson / Philips / Braun — Belleza tecnológica",fr:"VELORA · Dyson / Philips / Braun — Beauté tech",de:"VELORA · Dyson / Philips / Braun Beauty-Tech-Shop",ja:"VELORA · Dyson / Philips / Braun 美容テックストア",ar:"VELORA · Dyson / Philips / Braun — متجر تقنية التجميل"};
+function setLang(l){lang=l;el("langSel").value=l;if(TITLES[l])document.title=TITLES[l];renderStatic();renderInq();if(currentId&&el("modal").classList.contains("open"))openModal(currentId)}
+function countryLabel(){
+  if(!detectedCountry)return "";
+  try{return new Intl.DisplayNames([lang==="zh"?"zh-CN":lang],{type:"region"}).of(detectedCountry)+" ("+detectedCountry+")"}
+  catch(e){return detectedCountry}
+}
 
 
 function copyValue(value,msg){
@@ -834,7 +841,7 @@ function fallbackCopyValue(value,msg){
 }
 document.querySelectorAll(".wx-copy").forEach(function(b){b.onclick=function(){copyValue(WECHAT_ID,t().wxCopied)}});
 document.querySelectorAll(".mail-copy").forEach(function(b){b.onclick=function(){copyValue(MAIL,t().mailCopied)}});
-el("langSel").onchange=function(e){setLang(e.target.value)};
+el("langSel").onchange=function(e){manualLang=true;setLang(e.target.value)};
 el("dysonSearch").oninput=function(e){dquery=e.target.value.toLowerCase();renderDyson()};
 el("shopSearch").oninput=function(e){query=e.target.value.toLowerCase();renderShop()};
 el("inqBtn").onclick=function(){el("drawer").classList.add("open");el("drawer").setAttribute("aria-hidden","false")};
@@ -854,7 +861,70 @@ function fallbackCopy(text){
   document.body.removeChild(ta);
 }
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeModal();el("drawer").classList.remove("open")}});
-try{var nav=(navigator.language||"zh").slice(0,2).toLowerCase();setLang(T[nav]?nav:"zh")}catch(e){try{setLang("zh")}catch(e2){}}
+/* Auto language by visitor country:
+   1) ?lang=xx in the link wins; 2) browser language applies instantly;
+   3) IP country lookup then switches to that country's language
+      (unless the visitor already picked a language manually).
+   Countries whose language we don't offer fall back to English. */
+var COUNTRY_LANG={};
+var LANG_COUNTRIES={zh:"CN TW HK MO",ja:"JP",de:"DE AT LI",
+  fr:"FR MC SN CI ML BF NE TG BJ GA CG CD MG HT PF NC",
+  es:"ES MX AR CO PE VE CL EC GT CU BO DO HN PY SV NI CR PA UY PR GQ",
+  ar:"SA AE QA KW BH OM JO IQ SY YE LY SD PS MR DJ SO KM"};
+Object.keys(LANG_COUNTRIES).forEach(function(l){
+  LANG_COUNTRIES[l].split(" ").forEach(function(c){COUNTRY_LANG[c]=l});
+});
+/* Multilingual countries: browser language picks between the local options. */
+var MULTI_LANG={CH:["de","fr"],BE:["fr","de"],LU:["fr","de"],CA:["en","fr"],
+  SG:["en","zh"],CM:["fr","en"],MA:["ar","fr"],DZ:["ar","fr"],TN:["ar","fr"],TD:["ar","fr"]};
+function browserLang(){
+  var list=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];
+  for(var i=0;i<list.length;i++){
+    var code=String(list[i]||"").slice(0,2).toLowerCase();
+    if(T[code])return code;
+  }
+  return null;
+}
+function langForCountry(cc){
+  if(MULTI_LANG[cc]){
+    var bl=browserLang();
+    return bl&&MULTI_LANG[cc].indexOf(bl)>=0?bl:MULTI_LANG[cc][0];
+  }
+  return COUNTRY_LANG[cc]||"en";
+}
+function fetchCountry(done){
+  if(!window.fetch){done(null);return}
+  var urls=["https://ipwho.is/","https://api.country.is/","https://get.geojs.io/v1/ip/country.json"];
+  var pending=urls.length,finished=false;
+  urls.forEach(function(u){
+    var ctrl=window.AbortController?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort()},3500):null;
+    function fail(){if(timer)clearTimeout(timer);if(!finished&&--pending<=0){finished=true;done(null)}}
+    fetch(u,{signal:ctrl?ctrl.signal:undefined,headers:{Accept:"application/json"}})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+      .then(function(d){
+        var cc=String((d&&(d.country_code||d.country))||"").toUpperCase();
+        if(finished)return;
+        if(/^[A-Z]{2}$/.test(cc)){finished=true;if(timer)clearTimeout(timer);done(cc)}
+        else fail();
+      })
+      .catch(fail);
+  });
+}
+try{
+  var urlLang=null;
+  try{urlLang=new URLSearchParams(location.search).get("lang")}catch(e){}
+  if(urlLang&&T[urlLang]){manualLang=true;setLang(urlLang)}
+  else{
+    setLang(browserLang()||"en");
+    fetchCountry(function(cc){
+      if(!cc||manualLang)return;
+      detectedCountry=cc;
+      var target=langForCountry(cc);
+      if(target!==lang)setLang(target);else renderInq();
+    });
+  }
+}catch(e){try{setLang("en")}catch(e2){}}
 </script>
 </body>
 </html>
