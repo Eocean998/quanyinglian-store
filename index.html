@@ -16,14 +16,15 @@
   :root{--bg:#141110;--surface:#201b18;--surface2:#2a2320;--ink:#f3ece5;--muted:#b8a99d;--line:#3a302a;--accent:#d29a6b;--accent2:#e0b184;--dark:#0f0c0a;--shadow:0 18px 45px rgba(0,0,0,.45)}
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
+img{max-width:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,select,input{min-height:40px;font:inherit}
 button{cursor:pointer}
 a{color:inherit}
-.wrap{max-width:1220px;margin:0 auto;padding:0 20px}
+.wrap{width:100%;max-width:1220px;margin-inline:auto;padding-inline:20px}
 .topbar{position:sticky;top:0;z-index:50;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.topbar-in{display:flex;align-items:center;gap:14px;padding:12px 0}
+.topbar-in{display:flex;align-items:center;gap:14px;padding-block:12px}
 .logo{font-family:Georgia,"Songti SC","STSong","SimSun",serif;font-size:30px;font-weight:700;letter-spacing:.14em;text-decoration:none;white-space:nowrap}
 .logo span{color:var(--accent)}
 nav.main{display:flex;gap:4px;margin-inline-start:12px;flex:1}
@@ -35,7 +36,7 @@ nav.main a:hover{color:var(--ink);background:var(--surface2)}
 .btn.light{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 .btn.accent{background:var(--accent);color:#fff}
 .count{background:var(--accent);color:#fff;border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:12px;padding:0 6px}
-.hero{padding:44px 0 30px}
+.hero{padding-block:44px 30px}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
 .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:800;color:var(--accent)}
 h1{font-family:Georgia,"Songti SC","STSong","SimSun",serif;font-size:clamp(42px,6vw,76px);line-height:1.02;margin:14px 0 16px;font-weight:600}
@@ -187,20 +188,47 @@ footer{padding-bottom:110px}
   .contact-grid{grid-template-columns:1fr}.contact-card.pay{grid-column:auto}
   nav.main{display:none}
   .hero-grid{grid-template-columns:1fr}
+  .hero{text-align:center}
+  .lede{margin-inline:auto}
+  .hero-cta{justify-content:center}
+  .stats{justify-content:center}
+  .hero-badge{inset-inline:16px;max-width:none;text-align:center}
+  .sec-head{justify-content:center;text-align:center}
+  .sec-head p{margin-inline:auto}
   .hero-img img{height:380px}
   .tech{grid-template-columns:1fr}
   .modal-card{grid-template-columns:1fr}
   .modal-img img{max-height:320px}
 }
 @media(max-width:600px){
-  .wrap{padding:0 16px}
-  .logo{font-size:24px}
-  .topbar-in{gap:8px}
-  .btn.inq{padding:0 14px}
-  .hero{padding:28px 0 16px}
+  .wrap{padding-inline:18px}
+  .logo{font-size:21px;letter-spacing:.1em}
+  .topbar-in{gap:7px;padding-block:10px}
+  .langsel{min-width:0;width:96px;padding:0 6px;font-size:13px}
+  .btn.inq{padding:0 12px;font-size:13px;white-space:nowrap}
+  .hero{padding-block:28px 16px}
+  h1{font-size:39px}
+  .eyebrow{letter-spacing:.18em}
+  .lede{font-size:16.5px}
+  .hero-cta .btn{flex:1 1 148px;padding:0 16px}
+  .stats{gap:24px;margin-top:26px}
   .hero-img img{height:300px}
   .brands{grid-template-columns:1fr}
+  .brand{text-align:center;padding:18px}
   section{padding:38px 0}
+  .dyson-bar{justify-content:center;text-align:center;gap:8px 14px;padding:16px}
+  .dyson-bar-sub{flex:1 1 100%;min-width:0;text-align:center}
+  .dyson-head{flex-direction:column;align-items:center;text-align:center;gap:4px}
+  .dyson-cats{justify-content:center}
+  .tech-card{text-align:center;padding:26px 22px}
+  .quiz{text-align:center;padding:24px 20px}
+  .quiz-opts{justify-content:center}
+  .quiz-result{text-align:start}
+  .contact-card{text-align:center;padding:26px 22px}
+  .wa-number{text-align:center}
+  .pay-steps{text-align:start}
+  footer{text-align:center}
+  .wa-float{inset-inline-end:14px;padding:12px 16px;font-size:14px}
   table,thead,tbody,tr,th,td{display:block;width:100%}
   thead{display:none}
   tr{border-bottom:1px solid var(--line);padding:10px 0}
