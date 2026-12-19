@@ -159,7 +159,25 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);f
 .modal-close{position:absolute;top:14px;inset-inline-end:14px;z-index:2}
 .toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--dark);color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:120;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.contact-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px}
+.contact-card h3{font-family:Georgia,"Songti SC","STSong","SimSun",serif;font-size:28px;margin:0 0 10px;font-weight:600}
+.contact-card p{color:var(--muted);line-height:1.7;margin:0 0 18px}
+.wa-number{display:block;font-size:clamp(24px,3.4vw,32px);font-weight:800;letter-spacing:.03em;text-decoration:none;margin:0 0 20px;direction:ltr;text-align:start}
+.btn.wa-btn{background:#1faa55;color:#fff;min-height:52px;padding:0 26px}
+.btn.wa-btn:hover{background:#178a44}
+@media(prefers-color-scheme:dark){.btn.wa-btn{background:#25d366;color:#07331a}.btn.wa-btn:hover{background:#1faa55;color:#fff}}
+.pay-steps{margin:0 0 18px;padding:0;list-style:none;counter-reset:pay}
+.pay-steps li{counter-increment:pay;position:relative;padding:12px 0 12px 46px;border-bottom:1px solid var(--line);line-height:1.65}
+.pay-steps li:last-child{border-bottom:0}
+.pay-steps li::before{content:counter(pay);position:absolute;inset-inline-start:0;top:10px;width:32px;height:32px;border-radius:50%;background:var(--surface2);color:var(--accent);font-weight:800;display:grid;place-items:center}
+[dir="rtl"] .pay-steps li{padding:12px 46px 12px 0}
+.wa-float{position:fixed;inset-inline-end:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;display:inline-flex;align-items:center;gap:9px;background:#25d366;color:#07331a;font-weight:800;font-size:15px;text-decoration:none;padding:13px 20px;border-radius:999px;box-shadow:0 14px 34px rgba(10,60,35,.35)}
+.wa-float:hover{background:#1faa55;color:#fff}
+.wa-float svg{width:23px;height:23px;flex:none}
+footer{padding-bottom:110px}
 @media(max-width:900px){
+  .contact-grid{grid-template-columns:1fr}
   nav.main{display:none}
   .hero-grid{grid-template-columns:1fr}
   .hero-img img{height:380px}
@@ -191,7 +209,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);f
   <a class="logo" href="#top">VEL<span>O</span>RA</a>
   <nav class="main">
     <a href="#dyson">Dyson</a><a href="#shop" data-i="navShop">全部产品</a><a href="#tech" data-i="navTech">技术</a>
-    <a href="#compare" data-i="navCompare">脱毛仪对比</a><a href="#faq" data-i="navFaq">常见问题</a>
+    <a href="#compare" data-i="navCompare">脱毛仪对比</a><a href="#faq" data-i="navFaq">常见问题</a><a href="#contact" data-i="navContact">客服与付款</a>
   </nav>
   <select class="langsel" id="langSel" aria-label="Language">
     <option value="zh">中文</option><option value="en">English</option>
@@ -274,9 +292,30 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);f
     <div class="sec-head"><div><div class="eyebrow">FAQ</div><h2 data-i="faqTitle">下单前先看这几条</h2></div></div>
     <div class="faq" id="faqList"><details><summary>价格为什么要询价？</summary><p>不同国家的版本、插头、电压与保修不同，价格也随库存变动。把产品加入询价清单复制发送，我们按你的国家确认总价后再付款，避免买错版本。</p></details><details><summary>IPL 脱毛仪人人能用吗？</summary><p>不是。IPL 需要毛发与皮肤有足够色差，通常不适用于很浅的毛发或很深的肤色，也不能用于纹身、痣等部位。使用前务必阅读说明书并做皮肤测试。</p></details><details><summary>Dyson 设备能全球通用电压吗？</summary><p>多数 Dyson 造型设备为单一地区电压设计，应在购买地区使用。询价时请告诉我们使用国家，我们匹配正确版本。</p></details><details><summary>是正品吗？保修怎么办？</summary><p>我们按询价确认的型号与版本供货；保修政策以品牌在你所在地区的条款为准，下单前会在询价回复中写明。</p></details></div>
   </div></section>
+  <section id="contact" style="padding-top:10px"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">WhatsApp</div><h2 data-i="contactTitle">联系客服，确认后再付款</h2></div><p data-i="contactLede">价格、库存、版本先在 WhatsApp 确认，确认总价后再付款，避免买错电压与插头。</p></div>
+    <div class="contact-grid">
+      <article class="contact-card">
+        <h3 data-i="waTitle">WhatsApp 客服</h3>
+        <p data-i="waDesc">发送产品名称和你所在的国家，我们回复价格、库存、插头与电压版本。</p>
+        <a class="wa-number" href="tel:+8613244859992">+86 132 4485 9992</a>
+        <a class="btn wa-btn" id="waChatBtn" href="https://wa.me/8613244859992" target="_blank" rel="noopener"><span data-i="waChat">在 WhatsApp 聊天</span></a>
+      </article>
+      <article class="contact-card">
+        <h3 data-i="payTitle">付款方式</h3>
+        <ol class="pay-steps">
+          <li data-i="pay1">把产品加入询价清单，通过 WhatsApp 发送给客服。</li>
+          <li data-i="pay2">客服确认价格、运费、库存与适合你国家的版本。</li>
+          <li data-i="pay3">确认无误后，按客服在 WhatsApp 中提供的付款方式完成付款。</li>
+        </ol>
+        <p class="note" data-i="payNote">付款前请核对总金额与收款方信息；如有疑问，先在 WhatsApp 与客服确认。</p>
+      </article>
+    </div>
+  </div></section>
 </main>
 
 <footer><div class="wrap">
+  <span data-i="footContact">客服 WhatsApp：</span><a href="https://wa.me/8613244859992" target="_blank" rel="noopener" dir="ltr">+86 132 4485 9992</a><br>
   <b style="color:var(--ink)">VELORA</b> — <span data-i="foot1">Dyson、Philips、Braun 及各产品名称为其各自权利人的商标，本站为独立零售展示站，与上述品牌无隶属关系。</span><br>
   <span data-i="foot2">*品牌宣称数据，个体效果因人而异。IPL 使用前请阅读说明书、确认肤色与毛发适用范围并做皮肤测试。价格、库存、电压与插头版本以询价回复为准。</span>
 </div></footer>
@@ -285,8 +324,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);f
   <div class="scrim" data-close></div>
   <aside class="panel">
     <div class="panel-head"><h3 data-i="inquiry">询价清单</h3><button class="iconbtn" data-close type="button" aria-label="Close">✕</button></div>
-    <p class="note" data-i="inqNote">把想要的产品加进来，复制询价文本发给我们，并注明你的国家——我们回复价格、库存与版本。</p>
+    <p class="note" data-i="inqNote">把想要的产品加进来，点下方按钮通过 WhatsApp 发给客服，并注明你的国家——我们回复价格、库存与版本。</p>
     <div id="inqList"><p class="note" style="margin-top:18px">清单还是空的，去挑几款产品吧。</p></div>
+    <a class="btn wa-btn" id="waSendBtn" href="https://wa.me/8613244859992" target="_blank" rel="noopener"><span data-i="waSend">通过 WhatsApp 发送询价</span></a>
     <button class="btn accent" id="copyBtn" type="button" data-i="copyInq">复制询价文本</button>
     <button class="btn light" id="clearBtn" type="button" data-i="clearInq">清空清单</button>
   </aside>
@@ -307,6 +347,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);f
     </div>
   </div>
 </div>
+<a class="wa-float" id="waFloat" href="https://wa.me/8613244859992" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  <span data-i="waFloat">WhatsApp 客服</span>
+</a>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -529,6 +573,19 @@ ar:{title:"إزالة الشعر IPL من Philips · Braun",sub:"أجهزة IPL 
 };
 Object.keys(DY).forEach(function(k){if(T[k]){T[k].brandDyson=DY[k].brand;T[k].desc.corrale=DY[k].desc;T[k].feat.corrale=DY[k].feat}});
 
+/* WhatsApp customer service (+86 132 4485 9992) and payment flow, all languages. */
+var WA={
+zh:{navContact:"客服与付款",contactTitle:"联系客服，确认后再付款",contactLede:"价格、库存、版本先在 WhatsApp 确认，确认总价后再付款，避免买错电压与插头。",waTitle:"WhatsApp 客服",waDesc:"发送产品名称和你所在的国家，我们回复价格、库存、插头与电压版本。",waChat:"在 WhatsApp 聊天",waFloat:"WhatsApp 客服",waSend:"通过 WhatsApp 发送询价",waHello:"你好，我想咨询 VELORA 产品价格。",payTitle:"付款方式",pay1:"把产品加入询价清单，通过 WhatsApp 发送给客服。",pay2:"客服确认价格、运费、库存与适合你国家的版本。",pay3:"确认无误后，按客服在 WhatsApp 中提供的付款方式完成付款。",payNote:"付款前请核对总金额与收款方信息；如有疑问，先在 WhatsApp 与客服确认。",footContact:"客服 WhatsApp：",inqNote:"把想要的产品加进来，点下方按钮通过 WhatsApp 发给客服，并注明你的国家——我们回复价格、库存与版本。"},
+en:{navContact:"Support & payment",contactTitle:"Chat first, pay after confirmation",contactLede:"Confirm price, stock and version on WhatsApp first, then pay the confirmed total — no wrong voltage or plug.",waTitle:"WhatsApp support",waDesc:"Send the product name and your country; we reply with price, stock, plug and voltage version.",waChat:"Chat on WhatsApp",waFloat:"WhatsApp support",waSend:"Send inquiry via WhatsApp",waHello:"Hello, I would like to ask about VELORA product prices.",payTitle:"How payment works",pay1:"Add products to your inquiry list and send it to us on WhatsApp.",pay2:"We confirm price, shipping, stock and the right version for your country.",pay3:"Once everything is confirmed, pay using the payment method our support sends you on WhatsApp.",payNote:"Before paying, check the total amount and payee details; if anything is unclear, ask us on WhatsApp first.",footContact:"WhatsApp support: ",inqNote:"Add the products you want, tap the button below to send them via WhatsApp with your country — we reply with price, stock and version."},
+es:{navContact:"Soporte y pago",contactTitle:"Consulta primero, paga después",contactLede:"Confirma precio, stock y versión por WhatsApp y paga el total confirmado, sin errores de voltaje o enchufe.",waTitle:"Soporte por WhatsApp",waDesc:"Envía el producto y tu país; respondemos con precio, stock, enchufe y voltaje.",waChat:"Chatear en WhatsApp",waFloat:"Soporte WhatsApp",waSend:"Enviar consulta por WhatsApp",waHello:"Hola, quiero consultar precios de productos VELORA.",payTitle:"Cómo pagar",pay1:"Añade productos a tu consulta y envíala por WhatsApp.",pay2:"Confirmamos precio, envío, stock y la versión para tu país.",pay3:"Con todo confirmado, paga con el método que te envíe nuestro soporte por WhatsApp.",payNote:"Antes de pagar, verifica el importe total y los datos del destinatario; ante cualquier duda, pregunta por WhatsApp.",footContact:"Soporte WhatsApp: ",inqNote:"Añade los productos, pulsa el botón para enviarlos por WhatsApp con tu país y te respondemos precio, stock y versión."},
+fr:{navContact:"Support et paiement",contactTitle:"Discutez d'abord, payez ensuite",contactLede:"Confirmez prix, stock et version sur WhatsApp, puis payez le total confirmé — sans erreur de tension ou de prise.",waTitle:"Support WhatsApp",waDesc:"Envoyez le produit et votre pays ; nous répondons avec prix, stock, prise et tension.",waChat:"Discuter sur WhatsApp",waFloat:"Support WhatsApp",waSend:"Envoyer la demande via WhatsApp",waHello:"Bonjour, je souhaite des informations sur les prix VELORA.",payTitle:"Comment payer",pay1:"Ajoutez les produits à votre demande et envoyez-la sur WhatsApp.",pay2:"Nous confirmons prix, livraison, stock et version adaptée à votre pays.",pay3:"Une fois tout confirmé, payez avec le moyen envoyé par notre support sur WhatsApp.",payNote:"Avant de payer, vérifiez le montant total et le bénéficiaire ; en cas de doute, demandez-nous sur WhatsApp.",footContact:"Support WhatsApp : ",inqNote:"Ajoutez les produits, touchez le bouton pour les envoyer via WhatsApp avec votre pays — nous répondons prix, stock et version."},
+de:{navContact:"Support & Zahlung",contactTitle:"Erst chatten, dann zahlen",contactLede:"Preis, Bestand und Version zuerst per WhatsApp bestätigen, dann den bestätigten Gesamtbetrag zahlen — keine falsche Spannung oder Stecker.",waTitle:"WhatsApp-Support",waDesc:"Produktname und Land senden; wir antworten mit Preis, Bestand, Stecker und Spannung.",waChat:"Per WhatsApp chatten",waFloat:"WhatsApp-Support",waSend:"Anfrage per WhatsApp senden",waHello:"Hallo, ich möchte mich nach VELORA-Preisen erkundigen.",payTitle:"So funktioniert die Zahlung",pay1:"Produkte zur Anfrageliste hinzufügen und per WhatsApp senden.",pay2:"Wir bestätigen Preis, Versand, Bestand und die Version für Ihr Land.",pay3:"Nach der Bestätigung mit der Zahlungsmethode zahlen, die unser Support per WhatsApp sendet.",payNote:"Vor der Zahlung Gesamtbetrag und Empfänger prüfen; bei Fragen zuerst per WhatsApp nachfragen.",footContact:"WhatsApp-Support: ",inqNote:"Produkte hinzufügen, unten tippen und per WhatsApp mit Ihrem Land senden — wir antworten mit Preis, Bestand und Version."},
+ja:{navContact:"サポートと支払い",contactTitle:"まず相談、確認後に支払い",contactLede:"価格・在庫・バージョンをWhatsAppで確認してから、確定した合計をお支払いください。電圧やプラグの間違いを防げます。",waTitle:"WhatsAppサポート",waDesc:"商品名とお住まいの国を送ってください。価格・在庫・プラグ・電圧バージョンをお返事します。",waChat:"WhatsAppで相談",waFloat:"WhatsAppサポート",waSend:"WhatsAppで問い合わせを送る",waHello:"こんにちは、VELORA製品の価格を教えてください。",payTitle:"お支払いの流れ",pay1:"商品を問い合わせリストに入れ、WhatsAppで送信します。",pay2:"価格・送料・在庫・お住まいの国に合うバージョンを確認します。",pay3:"確認後、サポートがWhatsAppで送る支払い方法でお支払いください。",payNote:"支払い前に合計金額と受取人情報をご確認ください。不明点はWhatsAppでご相談ください。",footContact:"WhatsAppサポート：",inqNote:"商品を追加し、下のボタンで国名と一緒にWhatsApp送信してください。価格・在庫・バージョンをお返事します。"},
+ar:{navContact:"الدعم والدفع",contactTitle:"تحدث أولاً، وادفع بعد التأكيد",contactLede:"أكّد السعر والمخزون والإصدار عبر WhatsApp أولاً، ثم ادفع الإجمالي المؤكد — دون خطأ في الجهد أو القابس.",waTitle:"دعم WhatsApp",waDesc:"أرسل اسم المنتج وبلدك، وسنرد بالسعر والمخزون ونوع القابس والجهد.",waChat:"المحادثة على WhatsApp",waFloat:"دعم WhatsApp",waSend:"إرسال الاستفسار عبر WhatsApp",waHello:"مرحباً، أود الاستفسار عن أسعار منتجات VELORA.",payTitle:"طريقة الدفع",pay1:"أضف المنتجات إلى قائمة الاستفسار وأرسلها عبر WhatsApp.",pay2:"نؤكد السعر والشحن والمخزون والإصدار المناسب لبلدك.",pay3:"بعد التأكيد، ادفع بطريقة الدفع التي يرسلها الدعم عبر WhatsApp.",payNote:"قبل الدفع، تحقق من المبلغ الإجمالي وبيانات المستلم؛ وإذا كان أي شيء غير واضح، اسألنا على WhatsApp أولاً.",footContact:"دعم WhatsApp: ",inqNote:"أضف المنتجات، واضغط الزر بالأسفل لإرسالها عبر WhatsApp مع بلدك — وسنرد بالسعر والمخزون والإصدار."}
+};
+Object.keys(WA).forEach(function(k){if(T[k])Object.keys(WA[k]).forEach(function(key){T[k][key]=WA[k][key]})});
+var WA_BASE="https://wa.me/8613244859992";
+
 var lang="zh", filter="all", query="", inquiry={}, currentId=null, dcat="all", dquery="";
 function t(){return T[lang]}
 function el(id){return document.getElementById(id)}
@@ -567,6 +624,16 @@ function renderStatic(){
     var r=el("quizResult");r.innerHTML="<b>"+q[1]+"</b><br>"+q[2];r.classList.add("show");
   }});
   el("faqList").innerHTML=t().faq.map(function(f){return "<details><summary>"+f[0]+"</summary><p>"+f[1]+"</p></details>"}).join("");
+  var waHello=WA_BASE+"?text="+encodeURIComponent(t().waHello);
+  el("waChatBtn").href=waHello;el("waFloat").href=waHello;
+}
+function inquiryText(){
+  var ids=Object.keys(inquiry);
+  var lines=["VELORA inquiry / 询价:","Country / 国家: "];
+  ids.forEach(function(id){lines.push("- "+prod(id).name+" × "+inquiry[id])});
+  if(!ids.length)lines.push("- (no product yet)");
+  lines.push("Please confirm price, stock, plug & voltage, and how to pay. / 请确认价格、库存、插头与电压，以及付款方式。");
+  return lines.join("\n");
 }
 function renderShop(){
   var dy=DY[lang];
@@ -629,6 +696,7 @@ function renderInq(){
     :'<p class="note" style="margin-top:18px">'+t().inqEmpty+"</p>";
   document.querySelectorAll("[data-inc]").forEach(function(b){b.onclick=function(){inquiry[b.getAttribute("data-inc")]++;renderInq()}});
   document.querySelectorAll("[data-dec]").forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-dec");inquiry[id]--;if(inquiry[id]<=0)delete inquiry[id];renderInq()}});
+  el("waSendBtn").href=WA_BASE+"?text="+encodeURIComponent(inquiryText());
 }
 function openModal(id){
   currentId=id;var p=prod(id);
@@ -651,12 +719,7 @@ document.querySelectorAll("[data-close-modal]").forEach(function(n){n.onclick=cl
 el("mAdd").onclick=function(){if(currentId)addInq(currentId)};
 el("clearBtn").onclick=function(){inquiry={};renderInq()};
 el("copyBtn").onclick=function(){
-  var ids=Object.keys(inquiry);
-  var lines=["VELORA inquiry / 询价:","Country / 国家: "];
-  ids.forEach(function(id){lines.push("- "+prod(id).name+" × "+inquiry[id])});
-  if(!ids.length)lines.push("- (no product yet)");
-  lines.push("Please confirm price, stock, plug & voltage. / 请确认价格、库存、插头与电压。");
-  var text=lines.join("\n");
+  var text=inquiryText();
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(function(){toast(t().copied)},function(){fallbackCopy(text)});
   }else fallbackCopy(text);
