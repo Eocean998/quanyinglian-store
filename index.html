@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K7845VDXX0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-K7845VDXX0');
+</script>
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5f2">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141110">
@@ -1546,6 +1554,21 @@ try{
     });
   }
 }catch(e){try{setLang("en")}catch(e2){}}
+</script>
+<script>
+/* GA4 contact clicks: WhatsApp / WeChat / email, wherever they appear
+   (contact cards, review panel, inquiry drawer, footer, floating button). */
+document.addEventListener('click',function(e){
+  var t=e.target&&e.target.closest?e.target.closest('a,button'):null;
+  if(!t)return;
+  var href=(t.getAttribute&&t.getAttribute('href'))||'';
+  var method=null;
+  if(href.indexOf('wa.me/')>-1)method='whatsapp';
+  else if(href.indexOf('mailto:')===0)method='email';
+  else if(t.classList&&t.classList.contains('wx-copy'))method='wechat';
+  else if(t.classList&&t.classList.contains('mail-copy'))method='email';
+  if(method&&typeof gtag==='function')gtag('event','contact_click',{method:method});
+});
 </script>
 <script data-goatcounter="https://quanyinglian.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
