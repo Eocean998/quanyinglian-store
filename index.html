@@ -419,12 +419,13 @@ function t(){return T[LANG];}
 function waUrl(msg){return 'https://wa.me/8613244859992?text='+encodeURIComponent(msg);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];});}
 function carName(c){return LANG==='zh'?c.name:(c.nameEn||c.name);}
+var CNY_PER_USD=6.71; /* 1 USD = 6.71 CNY (2026-12-22) */
 function fmtPrice(c){
  if(LANG==='zh'){
    var v=Math.round(c.priceWan*100)/100;
    return '¥'+String(v).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'')+'万';
  }
- return 'US$'+Math.round(c.priceWan*10000/6.71).toLocaleString('en-US');
+ return 'US$'+Math.round(c.priceWan*10000/CNY_PER_USD).toLocaleString('en-US');
 }
 function typeKey(c){
  if(c.type==='SUV')return'suv';
